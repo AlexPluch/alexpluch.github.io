@@ -1,0 +1,22 @@
+# Secrets : NE JAMAIS COMMITER
+.env
+.env.*
+*.pem
+*.key
+
+# Python / outils
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Réglages locaux de Claude Code
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Liens et page privés (Digitiz, local) : jamais dans Git
+prive/
+
+# Suivi : cite des outils internes Digitiz, reste local (dépôt public)
+About.md

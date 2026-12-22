@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AlexPluch</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6f5e'/><path d='M28 52 50 32l22 20v18H28z' fill='white'/></svg>">
+<style>
+  :root {
+    --fond: #f6f5f1; --surface: #ffffff; --bord: #e4e1d8; --texte: #1f2421;
+    --doux: #5f665f; --accent: #2f6f5e; --accent-doux: #e3efe9; --ok: #2e8b57; --ko: #b4443a;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #141716; --surface: #1c201e; --bord: #2c322f; --texte: #e8ebe8;
+      --doux: #9aa39d; --accent: #7cc4ad; --accent-doux: #22312c; --ok: #5cc38a; --ko: #e07a6f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fond); color: var(--texte);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: var(--doux); }
+  .recherche { position: relative; flex: 0 1 320px; }
+  .recherche input {
+    width: 100%; padding: 10px 40px 10px 14px; font: inherit; color: inherit;
+    background: var(--surface); border: 1px solid var(--bord); border-radius: 10px; outline: none;
+  }
+  .recherche input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
+  .recherche kbd {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font: 12px ui-monospace, monospace; color: var(--doux);
+    border: 1px solid var(--bord); border-radius: 5px; padding: 1px 6px;
+  }
+  .recherche input:not(:placeholder-shown) + kbd { display: none; }
+  .cat { margin-top: 28px; }
+  .cat h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--doux); margin: 0 0 10px; font-weight: 600; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .carte {
+    display: flex; gap: 12px; align-items: flex-start; padding: 14px;
+    background: var(--surface); border: 1px solid var(--bord); border-radius: 12px;
+    color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
+  }
+  .carte:hover, .carte:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
+  .carte.premier { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
+  .pastille {
+    flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--accent-doux); color: var(--accent); font-weight: 700;
+  }
+  .corps { display: flex; flex-direction: column; min-width: 0; }
+  .titre { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .desc { color: var(--doux); font-size: 13.5px; }
+  .hote { color: var(--doux); font: 12px ui-monospace, monospace; opacity: .8; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .etat { width: 8px; height: 8px; border-radius: 50%; background: var(--bord); }
+  .etat.ok { background: var(--ok); }
+  .etat.ko { background: var(--ko); }
+  .cache { display: none; }
+  .vide { color: var(--doux); margin-top: 32px; }
+  footer { margin-top: 48px; color: var(--doux); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>AlexPluch</h1>
+      <p>Mes sites et projets</p>
+    </div>
+    <label class="recherche">
+      <input id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher un site" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </header>
+<section class="cat"><h2>Mes sites</h2><div class="grille"><a class="carte" href="https://alexpluch.github.io/devops-notes-site/" data-texte="notes devops mes notes de formation devops (quartz) alexpluch.github.io mes sites"><span class="pastille" aria-hidden="true">N</span><span class="corps"><span class="titre">Notes DevOps</span><span class="desc">Mes notes de formation DevOps (Quartz)</span><span class="hote">alexpluch.github.io</span></span></a><a class="carte" href="https://alexpluch.github.io/devops-drill/" data-texte="devops drill révisions devops en répétition espacée (pwa) alexpluch.github.io mes sites"><span class="pastille" aria-hidden="true">D</span><span class="corps"><span class="titre">DevOps Drill</span><span class="desc">Révisions DevOps en répétition espacée (PWA)</span><span class="hote">alexpluch.github.io</span></span></a><a class="carte" href="https://alexpluch.github.io/lorcana-site/" data-texte="lorcana decks, guides, matchups et recherche de cartes alexpluch.github.io mes sites"><span class="pastille" aria-hidden="true">L</span><span class="corps"><span class="titre">Lorcana</span><span class="desc">Decks, guides, matchups et recherche de cartes</span><span class="hote">alexpluch.github.io</span></span></a><a class="carte" href="https://alexpluch.github.io/mlp-tcg/" data-texte="my little pony tcg règles, decks et listes d&#x27;échange alexpluch.github.io mes sites"><span class="pastille" aria-hidden="true">M</span><span class="corps"><span class="titre">My Little Pony TCG</span><span class="desc">Règles, decks et listes d&#x27;échange</span><span class="hote">alexpluch.github.io</span></span></a></div></section>
+<section class="cat"><h2>Ailleurs</h2><div class="grille"><a class="carte" href="https://github.com/AlexPluch" data-texte="github mes dépôts publics github.com ailleurs"><span class="pastille" aria-hidden="true">G</span><span class="corps"><span class="titre">GitHub</span><span class="desc">Mes dépôts publics</span><span class="hote">github.com</span></span></a></div></section>
+  <p class="vide cache" id="vide">Aucun site ne correspond.</p>
+  <footer>Mise à jour le 2026-12-22</footer>
+</main>
+<script>
+(() => {
+  const q = document.getElementById("q");
+  const cartes = [...document.querySelectorAll(".carte")];
+  const sections = [...document.querySelectorAll(".cat")];
+  const sansAccent = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  function filtrer() {
+    const mots = sansAccent(q.value).split(/\s+/).filter(Boolean);
+    let premier = null;
+    cartes.forEach(c => {
+      const t = sansAccent(c.dataset.texte);
+      const vu = mots.every(m => t.includes(m));
+      c.classList.toggle("cache", !vu);
+      c.classList.remove("premier");
+      if (vu && !premier) premier = c;
+    });
+    sections.forEach(s => s.classList.toggle("cache", !s.querySelector(".carte:not(.cache)")));
+    if (mots.length && premier) premier.classList.add("premier");
+    document.getElementById("vide").classList.toggle("cache", !!premier);
+    return premier;
+  }
+
+  q.addEventListener("input", filtrer);
+  q.addEventListener("keydown", e => {
+    if (e.key === "Enter") { const p = filtrer(); if (p) location.href = p.href; }
+    if (e.key === "Escape") { q.value = ""; filtrer(); q.blur(); }
+  });
+  document.addEventListener("keydown", e => {
+    if (document.activeElement === q || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "/" || e.key.length === 1) {
+      if (e.key === "/") e.preventDefault();
+      q.focus();
+    }
+  });
+
+  // Sites locaux : point vert si le service répond, rouge sinon.
+  // Une requête "no-cors" se résout dès que le serveur répond (on ne lit pas la réponse),
+  // et échoue si rien n'écoute sur le port.
+  document.querySelectorAll(".carte[data-local]").forEach(c => {
+    const point = c.querySelector(".etat");
+    const fin = new AbortController();
+    setTimeout(() => fin.abort(), 2500);
+    fetch(c.href, { mode: "no-cors", cache: "no-store", signal: fin.signal })
+      .then(() => { point.classList.add("ok"); point.title = "En marche"; })
+      .catch(() => { point.classList.add("ko"); point.title = "Arrêté"; });
+  });
+})();
+</script>
+</body>
+</html>

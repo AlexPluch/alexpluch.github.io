@@ -1,0 +1,20 @@
+{
+  "_note": "Liens PUBLICS : ce fichier est versionné et publié sur https://alexpluch.github.io/. Rien de Digitiz, rien de local, rien de privé ici (site.py le vérifie).",
+  "categories": [
+    {
+      "nom": "Mes sites",
+      "liens": [
+        {"titre": "Notes DevOps", "url": "https://alexpluch.github.io/devops-notes-site/", "desc": "Mes notes de formation DevOps (Quartz)"},
+        {"titre": "DevOps Drill", "url": "https://alexpluch.github.io/devops-drill/", "desc": "Révisions DevOps en répétition espacée (PWA)"},
+        {"titre": "Lorcana", "url": "https://alexpluch.github.io/lorcana-site/", "desc": "Decks, guides, matchups et recherche de cartes"},
+        {"titre": "My Little Pony TCG", "url": "https://alexpluch.github.io/mlp-tcg/", "desc": "Règles, decks et listes d'échange"}
+      ]
+    },
+    {
+      "nom": "Ailleurs",
+      "liens": [
+        {"titre": "GitHub", "url": "https://github.com/AlexPluch", "desc": "Mes dépôts publics"}
+      ]
+    }
+  ]
+}
