@@ -80,7 +80,13 @@ def controler_publique(categories):
         sys.exit("Page publique refusée, liens non publiables dans liens-publics.json :\n" + "\n".join(erreurs))
 
 
-def rendre(categories, titre, sous_titre):
+def date_sources(*chemins):
+    """Date de la dernière modification des fichiers de liens (et non la date du jour) :
+    relancer site.py sans avoir touché aux liens redonne exactement la même page."""
+    return date.fromtimestamp(max(c.stat().st_mtime for c in chemins if c.exists())).isoformat()
+
+
+def rendre(categories, titre, sous_titre, maj):
     e = html.escape
     blocs = []
     for cat in categories:
@@ -106,7 +112,7 @@ def rendre(categories, titre, sous_titre):
         gabarit.replace("{{TITRE}}", e(titre))
         .replace("{{SOUS_TITRE}}", e(sous_titre))
         .replace("{{CATEGORIES}}", "\n".join(blocs))
-        .replace("{{DATE}}", date.today().isoformat())
+        .replace("{{DATE}}", maj)
     )
 
 
@@ -142,8 +148,9 @@ def main():
     controler_publique(publiques)
 
     pages = [
-        (SORTIE_PUBLIQUE, rendre(publiques, "AlexPluch", "Mes sites et projets"), nombre(publiques)),
-        (SORTIE_PRIVEE, rendre(publiques + privees, "Accueil", "Tous mes sites, perso et Digitiz"),
+        (SORTIE_PUBLIQUE, rendre(publiques, "AlexPluch", "Mes sites et projets", date_sources(SOURCE_PUBLIQUE)), nombre(publiques)),
+        (SORTIE_PRIVEE, rendre(publiques + privees, "Accueil", "Tous mes sites, perso et Digitiz",
+                              date_sources(SOURCE_PUBLIQUE, SOURCE_PRIVEE)),
          nombre(publiques) + nombre(privees)),
     ]
     for chemin, contenu, n in pages:
