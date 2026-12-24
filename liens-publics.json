@@ -6,6 +6,7 @@
       "liens": [
         {"titre": "Notes DevOps", "url": "https://alexpluch.github.io/devops-notes-site/", "desc": "Mes notes de formation DevOps (Quartz)"},
         {"titre": "DevOps Drill", "url": "https://alexpluch.github.io/devops-drill/", "desc": "Révisions DevOps en répétition espacée (PWA)"},
+        {"titre": "Hub IA", "url": "https://alexpluch.github.io/hub-ia/", "desc": "Quel modèle d'IA pour quel usage, prix, nouveautés et podcast"},
         {"titre": "Lorcana", "url": "https://alexpluch.github.io/lorcana-site/", "desc": "Decks, guides, matchups et recherche de cartes"},
         {"titre": "My Little Pony TCG", "url": "https://alexpluch.github.io/mlp-tcg/", "desc": "Le guide français : règles, decks, cartes traduites et outils de tournoi"}
       ]
